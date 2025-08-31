@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Client - Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #3498db;
+        }
+        
+        .nav-item {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: #34495e;
+            border-left-color: #3498db;
+        }
+        
+        .nav-item i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 30px;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .table th, .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .order-details {
+            margin-top: 20px;
+        }
+        
+        .detail-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .detail-section h4 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2><i class="fas fa-building"></i> Portail Client</h2>
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('orders')">
+                <i class="fas fa-shopping-cart"></i> Commandes
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('quotes')">
+                <i class="fas fa-file-invoice"></i> Devis
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('catalog')">
+                <i class="fas fa-boxes"></i> Catalogue
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('payments')">
+                <i class="fas fa-credit-card"></i> Paiements
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('support')">
+                <i class="fas fa-headset"></i> Support
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('announcements')">
+                <i class="fas fa-bullhorn"></i> Annonces
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('profile')">
+                <i class="fas fa-user"></i> Profil
+            </a>
+        </nav>
+        
+        <main class="main-content">
+            <div class="header">
+                <h1><i class="fas fa-chart-bar"></i> Dashboard - Mode Démo</h1>
+                <p>Bienvenue dans votre portail client avec données de démonstration</p>
+            </div>
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Commandes</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-invoice"></i>
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Devis</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-credit-card"></i>
+                        <div class="stat-number">€45,230</div>
+                        <div class="stat-label">Paiements</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-headset"></i>
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Tickets Support</div>
+                    </div>
+                </div>
+                
+                <h3>Activité Récente</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>28/08/2025</td>
+                            <td>Commande</td>
+                            <td>Équipement informatique</td>
+                            <td>€2,450</td>
+                            <td><span class="status status-success">Livrée</span></td>
+                        </tr>
+                        <tr>
+                            <td>26/08/2025</td>
+                            <td>Devis</td>
+                            <td>Projet développement</td>
+                            <td>€8,900</td>
+                            <td><span class="status status-warning">En attente</span></td>
+                        </tr>
+                        <tr>
+                            <td>24/08/2025</td>
+                            <td>Paiement</td>
+                            <td>Facture #2025-001</td>
+                            <td>€3,200</td>
+                            <td><span class="status status-success">Payé</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Orders Section -->
+            <div id="orders" class="content-section">
+                <h3>Mes Commandes</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Commande</th>
+                            <th>Date</th>
+                            <th>Produits</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CMD-2025-001</td>
+                            <td>28/08/2025</td>
+                            <td>Ordinateurs portables (x5)</td>
+                            <td>€4,500</td>
+                            <td><span class="status status-success">Livrée</span></td>
+                            <td><a href="#" class="btn btn-primary" onclick="showOrderDetails('CMD-2025-001')">Voir détails</a></td>
+                        </tr>
+                        <tr>
+                            <td>#CMD-2025-002</td>
+                            <td>25/08/2025</td>
+                            <td>Licences logicielles</td>
+                            <td>€1,200</td>
+                            <td><span class="status status-warning">En cours</span></td>
+                            <td><a href="#" class="btn btn-primary" onclick="showOrderDetails('CMD-2025-002')">Voir détails</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Quotes Section -->
+            <div id="quotes" class="content-section">
+                <h3>Mes Devis</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Devis</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#DEV-2025-001</td>
+                            <td>26/08/2025</td>
+                            <td>Développement application mobile</td>
+                            <td>€12,500</td>
+                            <td><span class="status status-warning">En attente</span></td>
+                            <td>
+                                <a href="#" class="btn btn-success" onclick="acceptQuote('DEV-2025-001')" style="margin-right: 5px;">Accepter</a>
+                                <a href="#" class="btn btn-primary" onclick="downloadQuote('DEV-2025-001')">Télécharger</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#DEV-2025-002</td>
+                            <td>20/08/2025</td>
+                            <td>Maintenance système</td>
+                            <td>€3,600</td>
+                            <td><span class="status status-success">Approuvé</span></td>
+                            <td><a href="#" class="btn btn-primary" onclick="downloadQuote('DEV-2025-002')">Télécharger</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Catalog Section -->
+            <div id="catalog" class="content-section">
+                <h3>Catalogue Produits</h3>
+                
+                <!-- Filtres -->
+                <div style="margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
+                    <select id="categoryFilter" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;" onchange="filterProducts()">
+                        <option value="">Toutes les catégories</option>
+                        <option value="Ordinateurs">Ordinateurs</option>
+                        <option value="Smartphones">Smartphones</option>
+                        <option value="Serveurs">Serveurs</option>
+                        <option value="Logiciels">Logiciels</option>
+                        <option value="Accessoires">Accessoires</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="Rechercher un produit..." style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; flex: 1; min-width: 200px;" onkeyup="filterProducts()">
+                    <button class="btn btn-primary" onclick="filterProducts()">Rechercher</button>
+                </div>
+                
+                <!-- Liste des produits -->
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Description</th>
+                            <th>Prix unitaire</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Les produits seront générés par JavaScript -->
+                    </tbody>
+                </table>
+                
+                <!-- Résumé des catégories -->
+                <div style="margin-top: 40px;">
+                    <h4>Résumé par catégorie</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-laptop"></i>
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Ordinateurs disponibles</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Smartphones en stock</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-server"></i>
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Solutions serveurs</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-code"></i>
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">Licences logicielles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payments Section -->
+            <div id="payments" class="content-section">
+                <h3>Historique des Paiements</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Facture</th>
+                            <th>Montant</th>
+                            <th>Méthode</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>28/08/2025</td>
+                            <td>#FAC-2025-001</td>
+                            <td>€4,500</td>
+                            <td>Virement bancaire</td>
+                            <td><span class="status status-success">Payé</span></td>
+                        </tr>
+                        <tr>
+                            <td>20/08/2025</td>
+                            <td>#FAC-2025-002</td>
+                            <td>€1,200</td>
+                            <td>Carte de crédit</td>
+                            <td><span class="status status-success">Payé</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Support Section -->
+            <div id="support" class="content-section">
+                <h3>Centre de Support</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Date</th>
+                            <th>Sujet</th>
+                            <th>Priorité</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SUP-2025-001</td>
+                            <td>28/08/2025</td>
+                            <td>Problème de connexion</td>
+                            <td>Haute</td>
+                            <td><span class="status status-warning">En cours</span></td>
+                            <td><a href="#" class="btn btn-primary" onclick="showSupportTicket('SUP-2025-001')">Voir</a></td>
+                        </tr>
+                        <tr>
+                            <td>#SUP-2025-002</td>
+                            <td>25/08/2025</td>
+                            <td>Question facturation</td>
+                            <td>Normale</td>
+                            <td><span class="status status-success">Résolu</span></td>
+                            <td><a href="#" class="btn btn-primary" onclick="showSupportTicket('SUP-2025-002')">Voir</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Announcements Section -->
+            <div id="announcements" class="content-section">
+                <h3>Annonces & Actualités</h3>
+                
+                <div style="margin-bottom: 30px;">
+                    <div style="background: #e8f4fd; border-left: 4px solid #3498db; padding: 20px; margin-bottom: 20px; border-radius: 4px;">
+                        <h4 style="color: #2980b9; margin-bottom: 10px;"><i class="fas fa-info-circle"></i> Nouvelle fonctionnalité disponible</h4>
+                        <p style="margin-bottom: 10px;">Le nouveau module de gestion des commandes est maintenant disponible avec des fonctionnalités avancées de suivi en temps réel.</p>
+                        <small style="color: #7f8c8d;">Publié le 28 août 2025</small>
+                    </div>
+                    
+                    <div style="background: #fff3cd; border-left: 4px solid #f39c12; padding: 20px; margin-bottom: 20px; border-radius: 4px;">
+                        <h4 style="color: #e67e22; margin-bottom: 10px;"><i class="fas fa-exclamation-triangle"></i> Maintenance programmée</h4>
+                        <p style="margin-bottom: 10px;">Une maintenance du système aura lieu le dimanche 1er septembre de 2h à 6h du matin. Les services seront temporairement indisponibles.</p>
+                        <small style="color: #7f8c8d;">Publié le 25 août 2025</small>
+                    </div>
+                    
+                    <div style="background: #d4edda; border-left: 4px solid #27ae60; padding: 20px; margin-bottom: 20px; border-radius: 4px;">
+                        <h4 style="color: #27ae60; margin-bottom: 10px;"><i class="fas fa-gift"></i> Offre spéciale rentrée</h4>
+                        <p style="margin-bottom: 10px;">Profitez de 15% de réduction sur tous les équipements informatiques jusqu'au 15 septembre. Code promo: RENTREE2025</p>
+                        <small style="color: #7f8c8d;">Publié le 20 août 2025</small>
+                    </div>
+                    
+                    <div style="background: #f8d7da; border-left: 4px solid #e74c3c; padding: 20px; margin-bottom: 20px; border-radius: 4px;">
+                        <h4 style="color: #c0392b; margin-bottom: 10px;"><i class="fas fa-bell"></i> Rappel important</h4>
+                        <p style="margin-bottom: 10px;">N'oubliez pas de renouveler vos licences logicielles avant le 31 août pour éviter toute interruption de service.</p>
+                        <small style="color: #7f8c8d;">Publié le 15 août 2025</small>
+                    </div>
+                </div>
+                
+                <h4>Événements à venir</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Événement</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>5 septembre 2025</td>
+                            <td>Webinaire : Nouvelles fonctionnalités 2025</td>
+                            <td>Formation</td>
+                            <td><a href="#" class="btn btn-primary">S'inscrire</a></td>
+                        </tr>
+                        <tr>
+                            <td>12 septembre 2025</td>
+                            <td>Salon des technologies</td>
+                            <td>Événement</td>
+                            <td><a href="#" class="btn btn-primary">Plus d'infos</a></td>
+                        </tr>
+                        <tr>
+                            <td>20 septembre 2025</td>
+                            <td>Mise à jour majeure du système</td>
+                            <td>Technique</td>
+                            <td><a href="#" class="btn btn-primary">Détails</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Profile Section -->
+            <div id="profile" class="content-section">
+                <h3>Mon Profil</h3>
+                <div style="max-width: 600px;">
+                    <div id="profileView">
+                        <p><strong>Nom:</strong> <span id="displayName">Jean Dupont</span></p>
+                        <p><strong>Email:</strong> <span id="displayEmail">jean.dupont@toolconsulting.com</span></p>
+                        <p><strong>Entreprise:</strong> <span id="displayCompany">Tool Consulting</span></p>
+                        <p><strong>Téléphone:</strong> <span id="displayPhone">+33 1 23 45 67 89</span></p>
+                        <p><strong>Adresse:</strong> <span id="displayAddress">123 Rue de la Paix, 75001 Paris</span></p>
+                        <br>
+                        <a href="#" class="btn btn-primary" onclick="editProfile()">Modifier le profil</a>
+                    </div>
+                    
+                    <div id="profileEdit" style="display: none;">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Nom:</label>
+                            <input type="text" id="editName" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                            <input type="email" id="editEmail" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Entreprise:</label>
+                            <input type="text" id="editCompany" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Téléphone:</label>
+                            <input type="tel" id="editPhone" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Adresse:</label>
+                            <textarea id="editAddress" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                        </div>
+                        <br>
+                        <a href="#" class="btn btn-success" onclick="saveProfile()" style="margin-right: 10px;">Enregistrer</a>
+                        <a href="#" class="btn btn-secondary" onclick="cancelEdit()">Annuler</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal pour les détails de commande -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2 id="modalTitle">Détails de la commande</h2>
+            <div id="modalContent" class="order-details">
+                <!-- Le contenu sera injecté par JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal pour les tickets de support -->
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSupportModal()">&times;</span>
+            <h2 id="supportModalTitle">Détails du ticket</h2>
+            <div id="supportModalContent" class="order-details">
+                <!-- Le contenu sera injecté par JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+        }
+        
+        function showOrderDetails(orderId) {
+            const orderData = {
+                'CMD-2025-001': {
+                    id: 'CMD-2025-001',
+                    date: '28/08/2025',
+                    status: 'Livrée',
+                    total: '€4,500',
+                    customer: {
+                        name: 'Jean Dupont',
+                        company: 'Tool Consulting',
+                        email: 'jean.dupont@toolconsulting.com',
+                        phone: '+33 1 23 45 67 89'
+                    },
+                    shipping: {
+                        address: '123 Rue de la Paix, 75001 Paris',
+                        method: 'Livraison express',
+                        trackingNumber: 'TRK123456789'
+                    },
+                    items: [
+                        { name: 'MacBook Pro 14"', quantity: 3, price: '€2,499', total: '€7,497' },
+                        { name: 'Dell XPS 13', quantity: 2, price: '€1,899', total: '€3,798' }
+                    ],
+                    timeline: [
+                        { date: '28/08/2025 14:30', event: 'Commande livrée', status: 'success' },
+                        { date: '27/08/2025 09:15', event: 'En cours de livraison', status: 'info' },
+                        { date: '26/08/2025 16:45', event: 'Commande expédiée', status: 'info' },
+                        { date: '25/08/2025 10:20', event: 'Commande confirmée', status: 'success' }
+                    ]
+                },
+                'CMD-2025-002': {
+                    id: 'CMD-2025-002',
+                    date: '25/08/2025',
+                    status: 'En cours',
+                    total: '€1,200',
+                    customer: {
+                        name: 'Jean Dupont',
+                        company: 'Tool Consulting',
+                        email: 'jean.dupont@toolconsulting.com',
+                        phone: '+33 1 23 45 67 89'
+                    },
+                    shipping: {
+                        address: '123 Rue de la Paix, 75001 Paris',
+                        method: 'Livraison standard',
+                        trackingNumber: 'En attente'
+                    },
+                    items: [
+                        { name: 'Microsoft Office 365', quantity: 10, price: '€264', total: '€2,640' },
+                        { name: 'Adobe Creative Cloud', quantity: 2, price: '€659', total: '€1,318' }
+                    ],
+                    timeline: [
+                        { date: '26/08/2025 11:30', event: 'Préparation en cours', status: 'warning' },
+                        { date: '25/08/2025 14:20', event: 'Commande confirmée', status: 'success' }
+                    ]
+                }
+            };
+            
+            const order = orderData[orderId];
+            if (!order) return;
+            
+            document.getElementById('modalTitle').innerHTML = `Détails de la commande #${order.id}`;
+            
+            const content = `
+                <div class="detail-section">
+                    <h4><i class="fas fa-info-circle"></i> Informations générales</h4>
+                    <p><strong>Date de commande:</strong> ${order.date}</p>
+                    <p><strong>Statut:</strong> <span class="status ${order.status === 'Livrée' ? 'status-success' : 'status-warning'}">${order.status}</span></p>
+                    <p><strong>Montant total:</strong> ${order.total}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-user"></i> Informations client</h4>
+                    <p><strong>Nom:</strong> ${order.customer.name}</p>
+                    <p><strong>Entreprise:</strong> ${order.customer.company}</p>
+                    <p><strong>Email:</strong> ${order.customer.email}</p>
+                    <p><strong>Téléphone:</strong> ${order.customer.phone}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-shipping-fast"></i> Livraison</h4>
+                    <p><strong>Adresse:</strong> ${order.shipping.address}</p>
+                    <p><strong>Méthode:</strong> ${order.shipping.method}</p>
+                    <p><strong>N° de suivi:</strong> ${order.shipping.trackingNumber}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-shopping-cart"></i> Articles commandés</h4>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Quantité</th>
+                                <th>Prix unitaire</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${order.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${item.price}</td>
+                                    <td><strong>${item.total}</strong></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-history"></i> Historique de la commande</h4>
+                    ${order.timeline.map(event => `
+                        <div style="margin-bottom: 10px; padding: 10px; border-left: 3px solid ${event.status === 'success' ? '#27ae60' : event.status === 'warning' ? '#f39c12' : '#3498db'}; background: #f8f9fa;">
+                            <strong>${event.event}</strong><br>
+                            <small style="color: #7f8c8d;">${event.date}</small>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('orderModal').style.display = 'block';
+        }
+        
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+        
+        // Fermer la modal en cliquant en dehors
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        function editProfile() {
+            // Remplir les champs d'édition avec les valeurs actuelles
+            document.getElementById('editName').value = document.getElementById('displayName').textContent;
+            document.getElementById('editEmail').value = document.getElementById('displayEmail').textContent;
+            document.getElementById('editCompany').value = document.getElementById('displayCompany').textContent;
+            document.getElementById('editPhone').value = document.getElementById('displayPhone').textContent;
+            document.getElementById('editAddress').value = document.getElementById('displayAddress').textContent;
+            
+            // Basculer l'affichage
+            document.getElementById('profileView').style.display = 'none';
+            document.getElementById('profileEdit').style.display = 'block';
+        }
+        
+        function saveProfile() {
+            // Récupérer les nouvelles valeurs
+            const newName = document.getElementById('editName').value.trim();
+            const newEmail = document.getElementById('editEmail').value.trim();
+            const newCompany = document.getElementById('editCompany').value.trim();
+            const newPhone = document.getElementById('editPhone').value.trim();
+            const newAddress = document.getElementById('editAddress').value.trim();
+            
+            // Validation simple
+            if (!newName || !newEmail || !newCompany) {
+                alert('Veuillez remplir tous les champs obligatoires (Nom, Email, Entreprise).');
+                return;
+            }
+            
+            // Validation email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(newEmail)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+            
+            // Mettre à jour l'affichage
+            document.getElementById('displayName').textContent = newName;
+            document.getElementById('displayEmail').textContent = newEmail;
+            document.getElementById('displayCompany').textContent = newCompany;
+            document.getElementById('displayPhone').textContent = newPhone;
+            document.getElementById('displayAddress').textContent = newAddress;
+            
+            // Basculer l'affichage
+            document.getElementById('profileEdit').style.display = 'none';
+            document.getElementById('profileView').style.display = 'block';
+            
+            // Afficher un message de confirmation
+            alert('Profil mis à jour avec succès !');
+        }
+        
+        function cancelEdit() {
+            // Annuler les modifications et revenir à la vue
+            document.getElementById('profileEdit').style.display = 'none';
+            document.getElementById('profileView').style.display = 'block';
+        }
+        
+        // Données des produits
+        const productsData = [
+            {
+                id: 1,
+                name: "MacBook Pro 14\"",
+                specs: "Apple M3 Pro, 18GB RAM, 512GB SSD",
+                category: "Ordinateurs",
+                description: "Ordinateur portable haute performance pour professionnels",
+                price: "€2,499",
+                stock: 15,
+                status: "En stock",
+                statusClass: "status-success"
+            },
+            {
+                id: 2,
+                name: "Dell XPS 13",
+                specs: "Intel i7, 16GB RAM, 1TB SSD",
+                category: "Ordinateurs",
+                description: "Ultrabook compact et puissant",
+                price: "€1,899",
+                stock: 8,
+                status: "En stock",
+                statusClass: "status-success"
+            },
+            {
+                id: 3,
+                name: "iPhone 15 Pro",
+                specs: "128GB, Titane naturel",
+                category: "Smartphones",
+                description: "Smartphone premium avec puce A17 Pro",
+                price: "€1,229",
+                stock: 3,
+                status: "Stock limité",
+                statusClass: "status-warning"
+            },
+            {
+                id: 4,
+                name: "Samsung Galaxy S24 Ultra",
+                specs: "256GB, Noir",
+                category: "Smartphones",
+                description: "Smartphone Android haut de gamme avec S Pen",
+                price: "€1,399",
+                stock: 12,
+                status: "En stock",
+                statusClass: "status-success"
+            },
+            {
+                id: 5,
+                name: "Dell PowerEdge R750",
+                specs: "Intel Xeon, 32GB RAM, 2TB HDD",
+                category: "Serveurs",
+                description: "Serveur rack 2U pour entreprises",
+                price: "€4,999",
+                stock: 5,
+                status: "En stock",
+                statusClass: "status-success"
+            },
+            {
+                id: 6,
+                name: "Microsoft Office 365",
+                specs: "Licence annuelle Business Premium",
+                category: "Logiciels",
+                description: "Suite bureautique complète avec services cloud",
+                price: "€264/an",
+                stock: 999,
+                status: "Disponible",
+                statusClass: "status-success"
+            },
+            {
+                id: 7,
+                name: "Adobe Creative Cloud",
+                specs: "Licence annuelle All Apps",
+                category: "Logiciels",
+                description: "Suite créative complète (Photoshop, Illustrator, etc.)",
+                price: "€659/an",
+                stock: 999,
+                status: "Disponible",
+                statusClass: "status-success"
+            },
+            {
+                id: 8,
+                name: "Logitech MX Master 3S",
+                specs: "Souris sans fil ergonomique",
+                category: "Accessoires",
+                description: "Souris haute précision pour professionnels",
+                price: "€109",
+                stock: 25,
+                status: "En stock",
+                statusClass: "status-success"
+            },
+            {
+                id: 9,
+                name: "Dell UltraSharp 27\"",
+                specs: "Écran 4K USB-C",
+                category: "Accessoires",
+                description: "Moniteur professionnel 4K avec hub USB-C",
+                price: "€599",
+                stock: 4,
+                status: "Stock limité",
+                statusClass: "status-warning"
+            },
+            {
+                id: 10,
+                name: "Cisco Meraki MX68",
+                specs: "Firewall de sécurité",
+                category: "Réseaux",
+                description: "Appliance de sécurité pour PME",
+                price: "€899",
+                stock: 0,
+                status: "Rupture de stock",
+                statusClass: "status-danger"
+            }
+        ];
+        
+        let filteredProducts = [...productsData];
+        
+        function renderProducts(products) {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            if (products.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #666;">Aucun produit trouvé</td></tr>';
+                return;
+            }
+            
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${product.name}</strong><br><small>${product.specs}</small></td>
+                    <td>${product.category}</td>
+                    <td>${product.description}</td>
+                    <td><strong>${product.price}</strong></td>
+                    <td><span class="status ${product.statusClass}">${product.status}${product.stock > 0 && product.stock < 999 ? ` (${product.stock})` : ''}</span></td>
+                    <td>
+                        ${product.stock > 0 ? 
+                            `<a href="#" class="btn btn-primary" onclick="orderProduct(${product.id})">Commander</a>` : 
+                            `<a href="#" class="btn btn-secondary" onclick="notifyProduct(${product.id})">Notifier</a>`
+                        }
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function filterProducts() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredProducts = productsData.filter(product => {
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                const matchesSearch = !searchTerm || 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.specs.toLowerCase().includes(searchTerm);
+                
+                return matchesCategory && matchesSearch;
+            });
+            
+            renderProducts(filteredProducts);
+        }
+        
+        function orderProduct(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            const quantity = prompt(`Combien d'unités de "${product.name}" souhaitez-vous commander ?`, '1');
+            if (!quantity || isNaN(quantity) || quantity <= 0) {
+                return;
+            }
+            
+            const totalPrice = parseFloat(product.price.replace('€', '').replace('/an', '')) * parseInt(quantity);
+            const confirmation = confirm(
+                `Confirmer la commande :\n\n` +
+                `Produit: ${product.name}\n` +
+                `Quantité: ${quantity}\n` +
+                `Prix unitaire: ${product.price}\n` +
+                `Total: €${totalPrice.toFixed(2)}\n\n` +
+                `Voulez-vous procéder à la commande ?`
+            );
+            
+            if (confirmation) {
+                alert(`Commande confirmée !\n\nVotre commande de ${quantity} x ${product.name} a été ajoutée au panier.\nTotal: €${totalPrice.toFixed(2)}\n\nVous recevrez un email de confirmation sous peu.`);
+            }
+        }
+        
+        function notifyProduct(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            const email = prompt(`"${product.name}" est actuellement en rupture de stock.\n\nEntrez votre email pour être notifié dès que le produit sera disponible :`, 'jean.dupont@toolconsulting.com');
+            
+            if (email && email.includes('@')) {
+                alert(`Notification activée !\n\nVous recevrez un email à ${email} dès que "${product.name}" sera de nouveau en stock.`);
+            }
+        }
+        
+        // Initialiser l'affichage des produits au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(productsData);
+        });
+        
+        function showSupportTicket(ticketId) {
+            const ticketData = {
+                'SUP-2025-001': {
+                    id: 'SUP-2025-001',
+                    date: '28/08/2025 14:30',
+                    subject: 'Problème de connexion',
+                    priority: 'Haute',
+                    status: 'En cours',
+                    statusClass: 'status-warning',
+                    customer: {
+                        name: 'Jean Dupont',
+                        email: 'jean.dupont@toolconsulting.com',
+                        company: 'Tool Consulting'
+                    },
+                    assignedTo: 'Sophie Martin - Support Technique',
+                    description: 'Impossible de se connecter au portail client depuis ce matin. Message d\'erreur "Connexion refusée" qui s\'affiche systématiquement.',
+                    messages: [
+                        {
+                            date: '28/08/2025 14:30',
+                            author: 'Jean Dupont',
+                            type: 'client',
+                            message: 'Bonjour, je n\'arrive plus à me connecter au portail depuis ce matin. J\'obtiens toujours le message "Connexion refusée". Pouvez-vous m\'aider ?'
+                        },
+                        {
+                            date: '28/08/2025 15:15',
+                            author: 'Sophie Martin',
+                            type: 'support',
+                            message: 'Bonjour M. Dupont, merci pour votre signalement. Je vais vérifier votre compte et les logs de connexion. Pouvez-vous me confirmer le navigateur que vous utilisez ?'
+                        },
+                        {
+                            date: '28/08/2025 15:45',
+                            author: 'Jean Dupont',
+                            type: 'client',
+                            message: 'J\'utilise Chrome version 116. Le problème persiste même après avoir vidé le cache.'
+                        },
+                        {
+                            date: '28/08/2025 16:20',
+                            author: 'Sophie Martin',
+                            type: 'support',
+                            message: 'Merci pour ces informations. J\'ai identifié un problème temporaire avec l\'authentification. Je travaille sur une solution et vous tiendrai informé dans les plus brefs délais.'
+                        }
+                    ]
+                },
+                'SUP-2025-002': {
+                    id: 'SUP-2025-002',
+                    date: '25/08/2025 10:20',
+                    subject: 'Question facturation',
+                    priority: 'Normale',
+                    status: 'Résolu',
+                    statusClass: 'status-success',
+                    customer: {
+                        name: 'Jean Dupont',
+                        email: 'jean.dupont@toolconsulting.com',
+                        company: 'Tool Consulting'
+                    },
+                    assignedTo: 'Marc Dubois - Service Facturation',
+                    description: 'Question concernant la facturation de la commande #CMD-2025-001. Demande de détail sur les frais de livraison.',
+                    messages: [
+                        {
+                            date: '25/08/2025 10:20',
+                            author: 'Jean Dupont',
+                            type: 'client',
+                            message: 'Bonjour, j\'ai une question concernant ma facture pour la commande #CMD-2025-001. Pouvez-vous me détailler les frais de livraison de 50€ ?'
+                        },
+                        {
+                            date: '25/08/2025 11:30',
+                            author: 'Marc Dubois',
+                            type: 'support',
+                            message: 'Bonjour M. Dupont, les frais de livraison se décomposent ainsi : Transport express (35€) + Assurance colis (10€) + Frais de manutention (5€). Cette commande étant urgente, vous avez opté pour la livraison express.'
+                        },
+                        {
+                            date: '25/08/2025 12:15',
+                            author: 'Jean Dupont',
+                            type: 'client',
+                            message: 'Parfait, merci pour ces précisions. Tout est clair maintenant.'
+                        },
+                        {
+                            date: '25/08/2025 12:20',
+                            author: 'Marc Dubois',
+                            type: 'support',
+                            message: 'Parfait ! N\'hésitez pas à nous recontacter si vous avez d\'autres questions. Ticket résolu.'
+                        }
+                    ]
+                }
+            };
+            
+            const ticket = ticketData[ticketId];
+            if (!ticket) return;
+            
+            document.getElementById('supportModalTitle').innerHTML = `Ticket #${ticket.id} - ${ticket.subject}`;
+            
+            const content = `
+                <div class="detail-section">
+                    <h4><i class="fas fa-info-circle"></i> Informations du ticket</h4>
+                    <p><strong>Date de création:</strong> ${ticket.date}</p>
+                    <p><strong>Sujet:</strong> ${ticket.subject}</p>
+                    <p><strong>Priorité:</strong> <span style="color: ${ticket.priority === 'Haute' ? '#e74c3c' : '#f39c12'}">${ticket.priority}</span></p>
+                    <p><strong>Statut:</strong> <span class="status ${ticket.statusClass}">${ticket.status}</span></p>
+                    <p><strong>Assigné à:</strong> ${ticket.assignedTo}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-user"></i> Informations client</h4>
+                    <p><strong>Nom:</strong> ${ticket.customer.name}</p>
+                    <p><strong>Email:</strong> ${ticket.customer.email}</p>
+                    <p><strong>Entreprise:</strong> ${ticket.customer.company}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-file-alt"></i> Description du problème</h4>
+                    <p>${ticket.description}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-comments"></i> Historique des échanges</h4>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${ticket.messages.map(msg => `
+                            <div style="margin-bottom: 20px; padding: 15px; border-radius: 8px; ${msg.type === 'client' ? 'background: #e3f2fd; border-left: 4px solid #2196f3;' : 'background: #f1f8e9; border-left: 4px solid #4caf50;'}">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <strong style="color: ${msg.type === 'client' ? '#1976d2' : '#388e3c'};">
+                                        <i class="fas ${msg.type === 'client' ? 'fa-user' : 'fa-headset'}"></i> ${msg.author}
+                                    </strong>
+                                    <small style="color: #666;">${msg.date}</small>
+                                </div>
+                                <p style="margin: 0; line-height: 1.5;">${msg.message}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                ${ticket.status === 'En cours' ? `
+                    <div class="detail-section">
+                        <h4><i class="fas fa-reply"></i> Répondre au ticket</h4>
+                        <textarea placeholder="Tapez votre message..." style="width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                        <br><br>
+                        <a href="#" class="btn btn-primary" onclick="sendSupportMessage('${ticket.id}')">Envoyer la réponse</a>
+                    </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('supportModalContent').innerHTML = content;
+            document.getElementById('supportModal').style.display = 'block';
+        }
+        
+        function closeSupportModal() {
+            document.getElementById('supportModal').style.display = 'none';
+        }
+        
+        function sendSupportMessage(ticketId) {
+            const textarea = document.querySelector('#supportModalContent textarea');
+            const message = textarea.value.trim();
+            
+            if (!message) {
+                alert('Veuillez saisir un message avant d\'envoyer.');
+                return;
+            }
+            
+            alert(`Message envoyé !\n\nVotre réponse a été ajoutée au ticket #${ticketId}.\nL'équipe support vous répondra dans les plus brefs délais.`);
+            textarea.value = '';
+            closeSupportModal();
+        }
+        
+        // Fermer les modals en cliquant en dehors
+        window.onclick = function(event) {
+            const orderModal = document.getElementById('orderModal');
+            const supportModal = document.getElementById('supportModal');
+            
+            if (event.target == orderModal) {
+                orderModal.style.display = 'none';
+            }
+            if (event.target == supportModal) {
+                supportModal.style.display = 'none';
+            }
+        }
+        
+        function acceptQuote(quoteId) {
+            const quoteData = {
+                'DEV-2025-001': {
+                    id: 'DEV-2025-001',
+                    description: 'Développement application mobile',
+                    amount: '€12,500',
+                    date: '26/08/2025'
+                },
+                'DEV-2025-002': {
+                    id: 'DEV-2025-002',
+                    description: 'Maintenance système',
+                    amount: '€3,600',
+                    date: '20/08/2025'
+                }
+            };
+            
+            const quote = quoteData[quoteId];
+            if (!quote) return;
+            
+            const confirmation = confirm(
+                `Accepter le devis :\n\n` +
+                `N° Devis: #${quote.id}\n` +
+                `Description: ${quote.description}\n` +
+                `Montant: ${quote.amount}\n` +
+                `Date: ${quote.date}\n\n` +
+                `En acceptant ce devis, vous confirmez votre accord pour les prestations décrites.\n\n` +
+                `Voulez-vous accepter ce devis ?`
+            );
+            
+            if (confirmation) {
+                // Mettre à jour le statut dans le tableau
+                const row = document.querySelector(`td:contains('#${quoteId}')`);
+                if (row) {
+                    const statusCell = row.parentElement.querySelector('.status');
+                    const actionsCell = row.parentElement.querySelector('td:last-child');
+                    
+                    if (statusCell) {
+                        statusCell.className = 'status status-success';
+                        statusCell.textContent = 'Approuvé';
+                    }
+                    
+                    if (actionsCell) {
+                        actionsCell.innerHTML = `<a href="#" class="btn btn-primary" onclick="downloadQuote('${quoteId}')">Télécharger</a>`;
+                    }
+                }
+                
+                alert(
+                    `Devis accepté !\n\n` +
+                    `Le devis #${quote.id} a été accepté avec succès.\n` +
+                    `Montant: ${quote.amount}\n\n` +
+                    `Vous recevrez un email de confirmation et le contrat sera préparé.\n` +
+                    `Vous pouvez maintenant télécharger le devis approuvé.`
+                );
+            }
+        }
+        
+        function downloadQuote(quoteId) {
+            const quoteData = {
+                'DEV-2025-001': {
+                    id: 'DEV-2025-001',
+                    description: 'Développement application mobile',
+                    amount: '€12,500',
+                    date: '26/08/2025',
+                    client: 'Tool Consulting',
+                    details: [
+                        'Développement application mobile iOS/Android',
+                        'Interface utilisateur moderne et responsive',
+                        'Intégration API backend',
+                        'Tests et déploiement',
+                        'Formation utilisateurs',
+                        'Support 3 mois inclus'
+                    ]
+                },
+                'DEV-2025-002': {
+                    id: 'DEV-2025-002',
+                    description: 'Maintenance système',
+                    amount: '€3,600',
+                    date: '20/08/2025',
+                    client: 'Tool Consulting',
+                    details: [
+                        'Maintenance préventive serveurs',
+                        'Mise à jour sécurité',
+                        'Sauvegarde et restauration',
+                        'Monitoring 24/7',
+                        'Support technique prioritaire',
+                        'Rapport mensuel d\'activité'
+                    ]
+                }
+            };
+            
+            const quote = quoteData[quoteId];
+            if (!quote) return;
+            
+            // Simuler le téléchargement en créant un fichier PDF fictif
+            const pdfContent = `
+DEVIS #${quote.id}
+================
+
+Client: ${quote.client}
+Date: ${quote.date}
+Montant: ${quote.amount}
+
+Description: ${quote.description}
+
+Détails des prestations:
+${quote.details.map(detail => `• ${detail}`).join('\n')}
+
+Conditions:
+- Devis valable 30 jours
+- Paiement à 30 jours fin de mois
+- TVA 20% incluse
+
+Merci de votre confiance !
+            `.trim();
+            
+            // Créer un blob et déclencher le téléchargement
+            const blob = new Blob([pdfContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Devis_${quote.id}_${quote.client.replace(' ', '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert(
+                `Téléchargement en cours...\n\n` +
+                `Le devis #${quote.id} est en cours de téléchargement.\n` +
+                `Fichier: Devis_${quote.id}_${quote.client.replace(' ', '_')}.txt\n\n` +
+                `Le fichier contient tous les détails du devis et les conditions.`
+            );
+        }
+    </script>
+</body>
+</html>
